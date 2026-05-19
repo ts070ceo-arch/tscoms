@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>전용회선 | 티에스컴즈</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet"/>
+<style>
+:root{--red:#e8001d;--red-p:rgba(232,0,29,0.08);--bg:#fff;--bg2:#f5f5f7;--txt:#1d1d1f;--txt2:#6e6e73;--txt3:#86868b;--line:rgba(0,0,0,0.08);--font:'Noto Sans KR',system-ui,sans-serif;--r:16px;--r2:22px}
+*{margin:0;padding:0;box-sizing:border-box}html{-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);color:var(--txt);background:var(--bg)}
+nav{position:fixed;top:0;left:0;right:0;z-index:99;height:52px;background:rgba(255,255,255,0.88);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px}
+.back{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:500;color:var(--txt2);transition:color .2s}.back:hover{color:var(--red)}
+.back svg{width:18px;height:18px}
+.nav-r{display:flex;align-items:center;gap:16px}
+.nav-logo{font-size:15px;font-weight:700;color:var(--txt);text-decoration:none}.nav-logo em{color:var(--red);font-style:normal}
+.nav-cta{background:var(--red);color:#fff;padding:8px 18px;border-radius:980px;font-size:13px;font-weight:600;text-decoration:none;transition:opacity .2s}.nav-cta:hover{opacity:.85}
+.prod-hero{margin-top:52px;background:linear-gradient(135deg,#0a2540,#0d3b6e);padding:80px;position:relative;overflow:hidden}
+.prod-hero-glow{position:absolute;top:-80px;right:-80px;width:400px;height:400px;background:radial-gradient(circle,rgba(232,0,29,0.2),transparent 70%)}
+.prod-hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);background-size:48px 48px}
+.prod-hero-inner{position:relative;z-index:1;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.prod-cat-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:980px;padding:6px 16px;margin-bottom:24px;font-size:12px;font-weight:600;color:rgba(255,255,255,0.75)}
+.prod-hero-icon{font-size:56px;margin-bottom:16px}
+.prod-hero-title{font-size:clamp(32px,4vw,52px);font-weight:700;color:#fff;line-height:1.1;letter-spacing:-1px;margin-bottom:14px}
+.prod-hero-sub{font-size:17px;color:rgba(255,255,255,0.55);line-height:1.65}
+.prod-hero-box{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:var(--r2);padding:32px;backdrop-filter:blur(10px)}
+.phb-label{font-size:11px;font-weight:600;color:rgba(255,255,255,0.4);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
+.phb-note2{font-size:15px;color:rgba(255,255,255,0.75);line-height:1.65;margin-bottom:24px}
+.phb-btn{display:block;text-align:center;background:var(--red);color:#fff;padding:14px;border-radius:980px;font-size:15px;font-weight:600;text-decoration:none;transition:opacity .2s;box-shadow:0 0 30px rgba(232,0,29,0.35)}.phb-btn:hover{opacity:.88}
+.content{max-width:1100px;margin:0 auto;padding:80px}
+.sec-title{font-size:24px;font-weight:700;color:var(--txt);margin-bottom:8px;letter-spacing:-0.3px}
+.sec-sub{font-size:15px;color:var(--txt2);margin-bottom:32px}
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:64px}
+.feat-card{background:var(--bg2);border-radius:var(--r2);padding:28px;border:1px solid var(--line)}
+.feat-card-icon{font-size:32px;margin-bottom:16px}
+.feat-card-t{font-size:16px;font-weight:700;color:var(--txt);margin-bottom:8px}
+.feat-card-p{font-size:13px;color:var(--txt2);line-height:1.6}
+.speed-table{width:100%;border-collapse:separate;border-spacing:0;border-radius:var(--r2);overflow:hidden;border:1px solid var(--line);margin-bottom:64px}
+.speed-table th{background:var(--txt);color:#fff;padding:14px 20px;font-size:13px;font-weight:600;text-align:left}
+.speed-table td{padding:14px 20px;font-size:13px;color:var(--txt2);border-top:1px solid var(--line)}
+.speed-table tr:nth-child(even) td{background:var(--bg2)}
+.speed-table .highlight{color:var(--red);font-weight:700}
+.rec-section{background:var(--bg2);border-radius:var(--r2);padding:40px;margin-bottom:64px}
+.rec-title{font-size:20px;font-weight:700;color:var(--txt);margin-bottom:24px}
+.rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rec-item{background:#fff;border-radius:var(--r);padding:16px 18px;border:1px solid var(--line);display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;color:var(--txt)}
+.rec-item::before{content:'✓';color:var(--red);font-size:16px;font-weight:700;flex-shrink:0}
+.notice{background:var(--bg2);border-radius:var(--r);padding:24px;border-left:3px solid var(--red);margin-bottom:64px}
+.notice p{font-size:13px;color:var(--txt2);line-height:1.7}
+.notice p+p{margin-top:6px}
+.cta-bottom{background:#000;border-radius:var(--r2);padding:52px;text-align:center;position:relative;overflow:hidden}
+.cta-glow{position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:400px;height:200px;background:radial-gradient(circle,rgba(232,0,29,0.3),transparent 70%)}
+.cta-bottom h2{font-size:32px;font-weight:700;color:#fff;letter-spacing:-0.5px;margin-bottom:12px;position:relative;z-index:1}
+.cta-bottom p{font-size:17px;color:rgba(255,255,255,0.5);margin-bottom:32px;position:relative;z-index:1}
+.cta-bottom a{display:inline-block;background:var(--red);color:#fff;padding:16px 40px;border-radius:980px;font-size:16px;font-weight:600;text-decoration:none;box-shadow:0 0 40px rgba(232,0,29,0.4);position:relative;z-index:1;transition:opacity .2s}.cta-bottom a:hover{opacity:.88}
+@media(max-width:768px){.prod-hero{padding:48px 20px 40px}.prod-hero-inner{grid-template-columns:1fr;gap:32px}.content{padding:48px 20px}.feat-grid{grid-template-columns:1fr}.rec-grid{grid-template-columns:1fr 1fr}nav{padding:0 20px}}
+</style>
+</head>
+<body>
+<nav>
+  <a href="index.html" class="back"><svg viewBox="0 0 20 20" fill="none"><path d="M12 5l-5 5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>상품 목록으로</a>
+  <div class="nav-r"><a href="index.html" class="nav-logo">TS<em>.</em>Comms</a><a href="https://forms.gle/KfmFotoWFW8qwcP8A" target="_blank" class="nav-cta">상담 신청</a></div>
+</nav>
+<div class="prod-hero">
+  <div class="prod-hero-glow"></div><div class="prod-hero-grid"></div>
+  <div class="prod-hero-inner">
+    <div>
+      <div class="prod-cat-tag">🔗 유선 통신</div>
+      <div class="prod-hero-icon">🔗</div>
+      <h1 class="prod-hero-title">전용회선</h1>
+      <p class="prod-hero-sub">본사·지점 간 완전 대칭형 전용 네트워크.<br/>외부 인터넷과 분리된 폐쇄망으로<br/>보안성과 안정성을 동시에.</p>
+    </div>
+    <div class="prod-hero-box">
+      <div class="phb-label">요금 안내</div>
+      <div class="phb-note2">속도·회선 수·구성 방식에 따라<br/>맞춤 견적을 제공해드립니다.<br/>상담을 통해 최적의 조건을 안내받으세요.</div>
+      <a href="https://forms.gle/KfmFotoWFW8qwcP8A" target="_blank" class="phb-btn">견적 상담 신청하기</a>
+    </div>
+  </div>
+</div>
+<div class="content">
+  <div class="sec-title" style="margin-bottom:8px">서비스 특징</div>
+  <div class="sec-sub">전용회선은 기업만을 위한 완전 독립 네트워크입니다.</div>
+  <div class="feat-grid">
+    <div class="feat-card"><div class="feat-card-icon">↔️</div><div class="feat-card-t">대칭형 속도 보장</div><div class="feat-card-p">업로드·다운로드 동일한 속도를 보장합니다. 영상 회의, 대용량 파일 전송, 클라우드 백업 환경에 최적입니다.</div></div>
+    <div class="feat-card"><div class="feat-card-icon">🔒</div><div class="feat-card-t">완전 폐쇄망 구성</div><div class="feat-card-p">일반 인터넷과 완전히 분리된 전용망으로 외부 해킹·침입 위험에서 자유롭습니다. 금융·의료·공공 분야에 필수.</div></div>
+    <div class="feat-card"><div class="feat-card-icon">🏢</div><div class="feat-card-t">본사-지사 연결</div><div class="feat-card-p">전국 어디서든 본사와 지사를 안정적인 전용망으로 연결합니다. 내부 서버, ERP, 그룹웨어 접속이 원활합니다.</div></div>
+    <div class="feat-card"><div class="feat-card-icon">📊</div><div class="feat-card-t">SLA 품질 보장</div><div class="feat-card-p">서비스 수준 협약(SLA)을 통해 가용성과 품질을 보장합니다. 장애 발생 시 즉각적인 복구 프로세스가 작동합니다.</div></div>
+    <div class="feat-card"><div class="feat-card-icon">⚙️</div><div class="feat-card-t">맞춤형 속도 설계</div><div class="feat-card-p">10Mbps~10Gbps 이상까지 기업 규모와 용도에 따라 유연하게 속도를 설계합니다.</div></div>
+    <div class="feat-card"><div class="feat-card-icon">🛠️</div><div class="feat-card-t">티에스컴즈 설치 지원</div><div class="feat-card-p">회선 개통부터 네트워크 장비 설정, 라우팅 구성까지 전문 엔지니어가 직접 지원합니다.</div></div>
+  </div>
+  <div class="sec-title" style="margin-bottom:8px">속도 구성 예시</div>
+  <div class="sec-sub" style="margin-bottom:24px">기업 환경에 따라 다양한 속도로 구성 가능합니다.</div>
+  <table class="speed-table">
+    <thead><tr><th>속도</th><th>주요 용도</th><th>적합 기업 규모</th><th>비고</th></tr></thead>
+    <tbody>
+      <tr><td class="highlight">10 Mbps</td><td>소규모 사무실 내부망</td><td>5인 이하</td><td>기본형</td></tr>
+      <tr><td class="highlight">100 Mbps</td><td>ERP·그룹웨어·영상회의</td><td>10~50인</td><td>표준형</td></tr>
+      <tr><td class="highlight">1 Gbps</td><td>데이터센터 연동·클라우드</td><td>50~200인</td><td>고성능형</td></tr>
+      <tr><td class="highlight">10 Gbps+</td><td>IDC·방송·금융 시스템</td><td>대기업·특수목적</td><td>별도 협의</td></tr>
+    </tbody>
+  </table>
+  <div class="rec-section">
+    <div class="rec-title">이런 고객에게 추천합니다</div>
+    <div class="rec-grid">
+      <div class="rec-item">금융·의료·법률 업종</div>
+      <div class="rec-item">본사-지사 전용망 필요</div>
+      <div class="rec-item">내부 서버·ERP 운영</div>
+      <div class="rec-item">보안 규정 준수 필수</div>
+      <div class="rec-item">대용량 데이터 전송</div>
+      <div class="rec-item">안정적인 속도 보장 필요</div>
+    </div>
+  </div>
+  <div class="notice">
+    <p>· 전용회선 요금은 속도·구간·회선 수에 따라 다르게 책정됩니다. 정확한 요금은 상담을 통해 안내드립니다.</p>
+    <p>· 설치 공사비 및 장비 비용이 별도로 발생할 수 있습니다.</p>
+    <p>· 약정기간은 1년/2년/3년 중 선택 가능합니다.</p>
+  </div>
+  <div class="cta-bottom"><div class="cta-glow"></div><h2>전용회선 견적 상담</h2><p>최적의 속도와 요금으로 안내해드립니다</p><a href="https://forms.gle/KfmFotoWFW8qwcP8A" target="_blank">상담 신청하기</a></div>
+</div>
+</body></html>

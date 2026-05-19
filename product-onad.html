@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>On-Air/On-Ad | 티에스컴즈</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet"/>
+<style>
+:root{--red:#e8001d;--red-p:rgba(232,0,29,0.08);--bg:#fff;--bg2:#f5f5f7;--txt:#1d1d1f;--txt2:#6e6e73;--txt3:#86868b;--line:rgba(0,0,0,0.08);--font:'Noto Sans KR',system-ui,sans-serif;--r:16px;--r2:22px}
+*{margin:0;padding:0;box-sizing:border-box}html{-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);color:var(--txt);background:var(--bg)}
+nav{position:fixed;top:0;left:0;right:0;z-index:99;height:52px;background:rgba(255,255,255,0.88);backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 32px}
+.back{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:500;color:var(--txt2);transition:color .2s}.back:hover{color:var(--red)}
+.back svg{width:18px;height:18px}
+.nav-r{display:flex;align-items:center;gap:16px}
+.nav-logo{font-size:15px;font-weight:700;color:var(--txt);text-decoration:none}.nav-logo em{color:var(--red);font-style:normal}
+.nav-cta{background:var(--red);color:#fff;padding:8px 18px;border-radius:980px;font-size:13px;font-weight:600;text-decoration:none;transition:opacity .2s}.nav-cta:hover{opacity:.85}
+
+/* HERO */
+.prod-hero{margin-top:52px;background:linear-gradient(135deg,#0d0d0d,#1a0a1e,#2d0a3e);padding:80px;position:relative;overflow:hidden}
+.glow1{position:absolute;top:-100px;right:-60px;width:500px;height:500px;background:radial-gradient(circle,rgba(150,0,255,0.18),transparent 65%)}
+.glow2{position:absolute;bottom:-80px;left:-60px;width:400px;height:400px;background:radial-gradient(circle,rgba(232,0,29,0.15),transparent 65%)}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.025) 1px,transparent 1px);background-size:48px 48px}
+
+/* 강력추천 리본 */
+.hero-ribbon{
+  position:absolute;top:28px;right:-1px;
+  background:var(--red);color:#fff;
+  font-size:11px;font-weight:800;letter-spacing:1px;
+  padding:8px 24px 8px 18px;
+  clip-path:polygon(10px 0%,100% 0%,100% 100%,10px 100%,0% 50%);
+  text-transform:uppercase;
+}
+
+.hero-inner{position:relative;z-index:1;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.cat-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:980px;padding:6px 16px;margin-bottom:16px;font-size:12px;font-weight:600;color:rgba(255,255,255,0.75)}
+.rec-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(232,0,29,0.2);border:1px solid rgba(232,0,29,0.4);border-radius:980px;padding:5px 14px;margin-bottom:20px;font-size:12px;font-weight:700;color:#ff6b7a}
+.rec-dot{width:6px;height:6px;background:#ff453a;border-radius:50%;animation:blink 1.8s infinite}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(1.4)}}
+.hero-icon{font-size:52px;margin-bottom:14px}
+.hero-title{font-size:clamp(32px,4vw,54px);font-weight:800;color:#fff;line-height:1.1;letter-spacing:-1.5px;margin-bottom:14px}
+.hero-title em{font-style:normal;background:linear-gradient(90deg,#ff6b6b,#e8001d,#ff00aa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:16px;color:rgba(255,255,255,0.5);line-height:1.7}
+
+.hero-box{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:var(--r2);padding:32px;backdrop-filter:blur(16px)}
+.hb-top{font-size:11px;font-weight:700;color:rgba(255,255,255,0.38);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+
+/* 요금 카드 3종 */
+.price-cards{display:flex;flex-direction:column;gap:10px;margin-bottom:22px}
+.pc-item{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;transition:border-color .2s}
+.pc-item.highlight{border-color:rgba(232,0,29,0.5);background:rgba(232,0,29,0.08)}
+.pc-name{font-size:13px;font-weight:600;color:rgba(255,255,255,0.8)}
+.pc-desc{font-size:11px;color:rgba(255,255,255,0.38);margin-top:2px}
+.pc-price{font-size:20px;font-weight:700;color:#fff;text-align:right;line-height:1}
+.pc-unit{font-size:11px;color:rgba(255,255,255,0.38);display:block}
+.pc-badge{font-size:10px;background:var(--red);color:#fff;padding:2px 8px;border-radius:980px;font-weight:700;margin-top:4px;display:inline-block}
+
+.hb-note{font-size:11px;color:rgba(255,255,255,0.3);margin-bottom:20px;line-height:1.6}
+.hb-btn{display:block;text-align:center;background:var(--red);color:#fff;padding:14px;border-radius:980px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 0 40px rgba(232,0,29,0.4);transition:opacity .2s}.hb-btn:hover{opacity:.88}
+
+/* CONTENT */
+.content{max-width:1100px;margin:0 auto;padding:80px}
+.sec-t{font-size:24px;font-weight:700;color:var(--txt);margin-bottom:8px;letter-spacing:-0.3px}
+.sec-s{font-size:15px;color:var(--txt2);margin-bottom:28px}
+
+/* WHAT IS */
+.what-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:64px}
+.what-card{background:var(--bg2);border-radius:var(--r2);padding:32px;border:1px solid var(--line);position:relative;overflow:hidden}
+.what-card-accent{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),#ff00aa)}
+.what-icon{font-size:36px;margin-bottom:16px}
+.what-t{font-size:18px;font-weight:700;color:var(--txt);margin-bottom:8px}
+.what-p{font-size:14px;color:var(--txt2);line-height:1.65}
+.what-list{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:7px}
+.what-list li{font-size:13px;color:var(--txt2);display:flex;align-items:center;gap:8px}
+.what-list li::before{content:'';width:5px;height:5px;background:var(--red);border-radius:50%;flex-shrink:0}
+
+/* PLAN TABLE */
+.plan-wrap{margin-bottom:64px}
+.plan-btv{background:var(--bg2);border-radius:var(--r2);padding:28px 32px;margin-bottom:20px;border:1px solid var(--line)}
+.plan-btv-t{font-size:14px;font-weight:700;color:var(--txt2);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.plan-btv-badge{font-size:10px;background:var(--bg2);border:1px solid var(--line);padding:3px 10px;border-radius:980px;color:var(--txt3)}
+.btv-row{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.btv-item{background:#fff;border-radius:var(--r);padding:16px;border:1px solid var(--line);text-align:center}
+.btv-name{font-size:12px;font-weight:700;color:var(--txt2);margin-bottom:8px}
+.btv-price{font-size:20px;font-weight:700;color:var(--txt);letter-spacing:-0.5px}
+.btv-unit{font-size:11px;color:var(--txt3)}
+.btv-note{font-size:11px;color:var(--txt3);margin-top:4px}
+
+.onad-plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.onad-card{border-radius:var(--r2);padding:28px 24px;border:2px solid var(--line);position:relative;transition:border-color .2s,box-shadow .2s}
+.onad-card:hover{border-color:rgba(232,0,29,0.3);box-shadow:0 8px 32px rgba(232,0,29,0.08)}
+.onad-card.best{border-color:var(--red)}
+.best-badge{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;font-size:10px;font-weight:800;padding:4px 16px;border-radius:0 0 10px 10px;letter-spacing:.5px}
+.onad-name{font-size:15px;font-weight:800;color:var(--txt);margin-bottom:4px;letter-spacing:-0.3px}
+.onad-tagline{font-size:12px;color:var(--txt3);margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.onad-price{font-size:28px;font-weight:700;color:var(--red);letter-spacing:-0.5px;margin-bottom:4px}
+.onad-price-unit{font-size:12px;color:var(--txt3);font-weight:400}
+.onad-features{list-style:none;margin-top:16px;display:flex;flex-direction:column;gap:8px}
+.onad-features li{font-size:12.5px;color:var(--txt2);display:flex;align-items:flex-start;gap:8px;line-height:1.4}
+.onad-features li::before{content:'✓';color:var(--red);font-weight:800;flex-shrink:0;margin-top:1px}
+.onad-storage{font-size:11px;color:var(--txt3);margin-top:12px;padding-top:12px;border-top:1px solid var(--line);line-height:1.6}
+
+/* FEAT GRID */
+.feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:64px}
+.feat-card{background:var(--bg2);border-radius:var(--r2);padding:28px;border:1px solid var(--line)}
+.fi{font-size:32px;margin-bottom:16px}.ft{font-size:16px;font-weight:700;color:var(--txt);margin-bottom:8px}.fp{font-size:13px;color:var(--txt2);line-height:1.6}
+
+/* USE CASE */
+.usecase-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:64px}
+.usecase-card{background:var(--bg2);border-radius:var(--r2);padding:22px 18px;border:1px solid var(--line);text-align:center;transition:box-shadow .2s,border-color .2s}
+.usecase-card:hover{border-color:rgba(232,0,29,0.25);box-shadow:0 6px 24px rgba(232,0,29,0.07)}
+.uc-icon{font-size:30px;margin-bottom:12px}
+.uc-t{font-size:14px;font-weight:700;color:var(--txt);margin-bottom:6px}
+.uc-p{font-size:12px;color:var(--txt3);line-height:1.5}
+
+/* REC / NOTICE / CTA */
+.rec-box{background:var(--bg2);border-radius:var(--r2);padding:40px;margin-bottom:64px}
+.rec-t{font-size:20px;font-weight:700;color:var(--txt);margin-bottom:24px}
+.rec-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.rec-item{background:#fff;border-radius:var(--r);padding:16px 18px;border:1px solid var(--line);display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;color:var(--txt)}
+.rec-item::before{content:'✓';color:var(--red);font-size:16px;font-weight:700;flex-shrink:0}
+.notice{background:var(--bg2);border-radius:var(--r);padding:24px;border-left:3px solid var(--red);margin-bottom:64px}
+.notice p{font-size:13px;color:var(--txt2);line-height:1.7}.notice p+p{margin-top:6px}
+.cta{background:#000;border-radius:var(--r2);padding:52px;text-align:center;position:relative;overflow:hidden}
+.cta-g1{position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:400px;height:200px;background:radial-gradient(circle,rgba(232,0,29,0.3),transparent 70%)}
+.cta-g2{position:absolute;bottom:-40px;right:60px;width:250px;height:150px;background:radial-gradient(circle,rgba(150,0,255,0.15),transparent 70%)}
+.cta h2{font-size:32px;font-weight:800;color:#fff;letter-spacing:-0.5px;margin-bottom:12px;position:relative;z-index:1}
+.cta p{font-size:17px;color:rgba(255,255,255,0.5);margin-bottom:32px;position:relative;z-index:1}
+.cta a{display:inline-block;background:var(--red);color:#fff;padding:16px 40px;border-radius:980px;font-size:16px;font-weight:700;text-decoration:none;box-shadow:0 0 40px rgba(232,0,29,0.45);position:relative;z-index:1;transition:opacity .2s}.cta a:hover{opacity:.88}
+
+@media(max-width:768px){
+  .prod-hero{padding:48px 20px 40px}.hero-inner{grid-template-columns:1fr;gap:32px}
+  .content{padding:48px 20px}.what-grid{grid-template-columns:1fr}.feat-grid{grid-template-columns:1fr}
+  .btv-row{grid-template-columns:1fr}.onad-plans{grid-template-columns:1fr}.usecase-grid{grid-template-columns:1fr 1fr}
+  .rec-grid{grid-template-columns:1fr 1fr}nav{padding:0 20px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="back">
+    <svg viewBox="0 0 20 20" fill="none"><path d="M12 5l-5 5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    상품 목록으로
+  </a>
+  <div class="nav-r">
+    <a href="index.html" class="nav-logo">TS<em>.</em>Comms</a>
+    <a href="https://forms.gle/KfmFotoWFW8qwcP8A" target="_blank" class="nav-cta">상담 신청</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="prod-hero">
+  <div class="glow1"></div>
+  <div class="glow2"></div>
+  <div class="grid-bg"></div>
+  <div class="hero-ribbon">⭐ 강력 추천 상품</div>
+
+  <div class="hero-inner">
+    <div>
+      <div class="cat-tag">📺 미디어 · 디지털 사이니지</div>
+      <div class="rec-pill"><div class="rec-dot"></div>티에스컴즈 주력 상품</div>
+      <div class="hero-icon">📡</div>
+      <h1 class="hero-title">B tv<br/><em>On-Air / On-Ad</em></h1>
+      <p class="hero-sub">사업장에 맞춤형 미디어 환경을 B tv로<br/>쉽게 구현할 수 있는 서비스.<br/>홍보·메뉴보드·안내·사내방송을 하나로.</p>
+    </div>
+
+    <div class="hero-box">
+      <div class="hb-top">요금 안내 (부가세 포함)</div>
+      <div class="price-cards">
+        <div class="pc-item">
+          <div>
+            <div class="pc-name">On-Ad</div>
+            <div class="pc-desc">TV 게시판 · 광고/이미지 표시</div>
+          </div>
+          <div>
+            <div class="pc-price">9,900<span class="pc-unit">원/월</span></div>
+          </div>
+        </div>
+        <div class="pc-item highlight">
+          <div>
+            <div class="pc-name">On-Air</div>
+            <div class="pc-desc">TV 게시판 + 외부 시스템 연동</div>
+          </div>
+          <div>
+            <div class="pc-price">19,800<span class="pc-unit">원/월</span></div>
+            <div class="pc-badge">인기</div>
+          </div>
+        </div>
+        <div class="pc-item">
+          <div>
+            <div class="pc-name">On-Air 프리미엄</div>
+            <div class="pc-desc">외부연동 + 사내 Live 방송</div>
+          </div>
+          <div>
+            <div class="pc-price">29,700<span class="pc-unit">원/월</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="hb-note">※ 기업 B tv 기본 요금 별도<br/>※ 초기 투자비 Zero · 셋톱박스 임대 가능</div>
+      <a href="https://forms.gle/KfmFotoWFW8qwcP8A" target="_blank" class="hb-btn">🔥 지금 상담 신청하기</a>
+    </div>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+  <!-- WHAT IS -->
+  <div class="sec-t">On-Air / On-Ad 란?</div>
+  <div class="sec-s">B tv CH.800번을 통해 사업장의 TV 화면을 마케팅 플랫폼으로 바꿔드립니다.</div>
+  <div class="what-grid">
+    <div class="what-card">
+      <div class="what-card-accent"></div>
+      <div class="what-icon">📢</div>
+      <div class="what-t">On-Ad — 디지털 광고판</div>
+      <div class="what-p">사업장의 TV 화면을 디지털 광고판으로 활용합니다. 이미지·동영상 콘텐츠를 원격으로 업로드하면 즉시 화면에 표시됩니다.</div>
+      <ul class="what-list">
+        <li>이미지·동영상 파일 재생</li>
+        <li>광고·메뉴보드·이벤트 안내</li>
+        <li>Cloud 원격 콘텐츠 관리</li>
+        <li>별도 장비 없이 B tv로 구현</li>
+      </ul>
+    </div>
+    <div class="what-card">
+      <div class="what-card-accent"></div>
+      <div class="what-icon">📡</div>
+      <div class="what-t">On-Air — 사내방송 플랫폼</div>
+      <div class="what-p">외부 시스템 연동과 사내 Live 방송까지 가능한 고급형 서비스. 회사 내 모든 TV로 실시간 방송이 가능합니다.</div>
+      <ul class="what-list">
+        <li>POS·날씨·SNS 등 외부 시스템 연동</li>
+        <li>사내 Live 방송 (월 1회, 프리미엄)</li>
+        <li>모바일 방송 지원</li>
+        <li>사원증 연동·전광판 운영</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- 요금 상세 -->
+  <div class="plan-wrap">
+    <div class="sec-t">요금 상세 안내</div>
+    <div class="sec-s" style="margin-bottom:20px">기업 B tv 기본 요금 + On-Air/On-Ad 부가 요금 구조입니다.</div>
+
+    <!-- B tv 기본 -->
+    <div class="plan-btv">
+      <div class="plan-btv-t">① 기업 B tv 기본 요금 <span class="plan-btv-badge">필수 · 3년 약정</span></div>
+      <div class="btv-row">
+        <div class="btv-item">
+          <div class="btv-name">B tv All</div>
+          <div class="btv-price">16,500<span class="btv-unit">원/월</span></div>
+          <div class="btv-note">모든 채널 포함</div>
+        </div>
+        <div class="btv-item">
+          <div class="btv-name">B tv 스탠다드</div>
+          <div class="btv-price">13,200<span class="btv-unit">원/월</span></div>
+          <div class="btv-note">주요 채널 구성</div>
+        </div>
+        <div class="btv-item">
+          <div class="btv-name">B tv 이코노미</div>
+          <div class="btv-price">9,900<span class="btv-unit">원/월</span></div>
+          <div class="btv-note">기본 채널 구성</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- On-Air/On-Ad 플랜 -->
+    <div style="margin-bottom:8px;font-size:14px;font-weight:700;color:var(--txt2)">② On-Air/On-Ad 부가 서비스 <span style="font-size:12px;font-weight:500;color:var(--txt3);margin-left:6px">위 B tv 기본 요금에 추가</span></div>
+    <div class="onad-plans">
+      <div class="onad-card">
+        <div class="onad-name">On-Ad</div>
+        <div class="onad-tagline">TV 게시판</div>
+        <div class="onad-price">9,900<span class="onad-price-unit">원/월</span></div>
+        <ul class="onad-features">
+          <li>동영상 파일 재생</li>
+          <li>광고·이미지 표시</li>
+          <li>Cloud 원격 관리</li>
+          <li>이미지·동영상 스케줄링</li>
+        </ul>
+        <div class="onad-storage">클라우드: 5GB~20GB<br/>편성 용량: 1GB</div>
+      </div>
+      <div class="onad-card best">
+        <div class="best-badge">인기</div>
+        <div class="onad-name">On-Air</div>
+        <div class="onad-tagline">TV 게시판 + 외부 시스템 연동</div>
+        <div class="onad-price">19,800<span class="onad-price-unit">원/월</span></div>
+        <ul class="onad-features">
+          <li>On-Ad 모든 기능 포함</li>
+          <li>POS·날씨·SNS 외부 연동</li>
+          <li>실시간 데이터 표시</li>
+          <li>메뉴보드·전광판 구현</li>
+        </ul>
+        <div class="onad-storage">클라우드: 10GB~20GB<br/>편성 용량: 2GB</div>
+      </div>
+      <div class="onad-card">
+        <div class="onad-name">On-Air 프리미엄</div>
+        <div class="onad-tagline">외부연동 + 사내 Live 방송</div>
+        <div class="onad-price">29,700<span class="onad-price-unit">원/월</span></div>
+        <ul class="onad-features">
+          <li>On-Air 모든 기능 포함</li>
+          <li>사내 Live 방송 (월 1회)</li>
+          <li>모바일 방송 지원</li>
+          <li>전사 공지·행사 중계</li>
+        </ul>
+        <div class="onad-storage">클라우드: 20GB<br/>편성 용량: 5GB</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 서비스 특징 -->
+  <div class="sec-t">서비스 특징</div>
+  <div class="sec-s">별도 장비 없이 기존 B tv 셋톱박스만으로 구현 가능합니다.</div>
+  <div class="feat-grid">
+    <div class="feat-card"><div class="fi">💰</div><div class="ft">초기 투자비 Zero</div><div class="fp">별도 디지털 사이니지 장비를 구매할 필요 없습니다. 기존 B tv 셋톱박스 그대로 활용하여 초기 비용을 최소화합니다.</div></div>
+    <div class="feat-card"><div class="fi">🖥️</div><div class="ft">원격 콘텐츠 관리</div><div class="fp">웹 관리 페이지에서 언제 어디서나 콘텐츠를 업로드·수정·스케줄링할 수 있습니다. 여러 매장을 한 번에 관리 가능.</div></div>
+    <div class="feat-card"><div class="fi">🔗</div><div class="ft">다양한 외부 API 연동</div><div class="fp">POS 시스템, 날씨, SNS, 주가 정보 등 다양한 외부 시스템과 연동하여 실시간 데이터를 화면에 표시합니다.</div></div>
+    <div class="feat-card"><div class="fi">🎨</div><div class="ft">커스터마이징 지원</div><div class="fp">기업 CI·브랜드 컬러에 맞게 화면 레이아웃과 디자인을 커스터마이징할 수 있습니다. 전문적인 브랜드 경험 제공.</div></div>
+    <div class="feat-card"><div class="fi">📱</div><div class="ft">모바일 방송 지원</div><div class="fp">스마트폰으로 찍은 영상을 실시간으로 사내 TV에 방송할 수 있습니다. 현장 이벤트, 회의 중계에 활용하세요.</div></div>
+    <div class="feat-card"><div class="fi">🏪</div><div class="ft">다매장 일괄 관리</div><div class="fp">프랜차이즈·다지점 기업의 경우 전국 매장 화면을 본사에서 일괄 제어합니다. 이벤트·신메뉴를 즉시 전파.</div></div>
+  </div>
+
+  <!-- 활용 사례 -->
+  <div class="sec-t">이렇게 활용하세요</div>
+  <div class="sec-s" style="margin-bottom:28px">다양한 업종에서 On-Air/On-Ad를 활용하는 방법입니다.</div>
+  <div class="usecase-grid">
+    <div class="usecase-card">
+      <div class="uc-icon">🍔</div>
+      <div class="uc-t">음식점·카페</div>
+      <div class="uc-p">디지털 메뉴보드로 가격·신메뉴를 즉시 업데이트. 프로모션 영상 자동 재생.</div>
+    </div>
+    <div class="usecase-card">
+      <div class="uc-icon">🏥</div>
+      <div class="uc-t">병원·의원</div>
+      <div class="uc-p">대기실 순번 안내, 건강 정보 콘텐츠, 진료 일정 표시로 환자 경험 개선.</div>
+    </div>
+    <div class="usecase-card">
+      <div class="uc-icon">🏬</div>
+      <div class="uc-t">프랜차이즈</div>
+      <div class="uc-p">전국 가맹점에 본사 콘텐츠를 일괄 배포. 이벤트·신상품 즉시 전달.</div>
+    </div>
+    <div class="usecase-card">
+      <div class="uc-icon">🏢</div>
+      <div class="uc-t">기업 사옥</div>
+      <div class="uc-p">로비·복도 전광판, 사내 공지·행사 중계, 임직원 방송 채널 운영.</div>
+    </div>
+    <div class="usecase-card">
+      <div class="uc-icon">🏨</div>
+      <div class="uc-t">호텔·숙박업</div>
+      <div class="uc-p">객실 안내, 부대시설 홍보, 체크인·아웃 공지를 TV 화면으로 전달.</div>
+    </div>
+    <div class="usecase-card">
+      <div class="uc-icon">💪</div>
+      <div class="uc-t">헬스장·스포츠</div>
+      <div class="uc-p">운동 프로그램 일정, 이벤트 공지, 동기부여 콘텐츠 자동 재생.</div>
+    </div>
+    <div class="usecase-card">
+      <div class="uc-icon">🎓</div>
+      <div class="uc-t">교육기관</div>
+      <div class="uc-p">강의실·학원 수업 일정, 공지사항, 학습 콘텐츠를 TV로 표시.</div>
+    </div>
+    <div class="usecase-card">
+      <div class="uc-icon">🏛️</div>
+      <div class="uc-t">공공기관</div>
+      <div class="uc-p">민원 안내, 순번 대기, 정책 홍보 영상을 대기공간 TV에 자동 재생.</div>
+    </div>
+  </div>
+
+  <!-- 추천 고객 -->
+  <div class="rec-box">
+    <div class="rec-t">이런 고객에게 강력 추천합니다</div>
+    <div class="rec-grid">
+      <div class="rec-item">별도 장비 없이 광고판 원하는 곳</div>
+      <div class="rec-item">프랜차이즈·다지점 매장 운영</div>
+      <div class="rec-item">메뉴·가격 자주 변경되는 매장</div>
+      <div class="rec-item">사내방송·전사 공지 필요 기업</div>
+      <div class="rec-item">POS·외부 시스템 연동 필요</div>
+      <div class="rec-item">고객 대기공간 운영 업종</div>
+    </div>
+  </div>
+
+  <!-- 유의사항 -->
+  <div class="notice">
+    <p>· On-Air/On-Ad 서비스는 기업 B tv 기본 요금제에 부가하여 이용합니다.</p>
+    <p>· 요금제 및 고객별 사용 셋톱박스 대수에 따라 Cloud Storage 용량이 다르게 제공됩니다.</p>
+    <p>· 셋톱 임대료 및 인터넷 이용 요금은 별도입니다.</p>
+    <p>· 외부 API 연동은 On-Air 요금제 이상에서 지원되며, 연동 시스템 종류에 따라 추가 개발 비용이 발생할 수 있습니다.</p>
+    <p>· 상기 요금은 변동될 수 있으며 정확한 요금은 상담 시 확인해 드립니다.</p>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta">
+    <div class="cta-g1"></div>
+    <div class="cta-g2"></div>
+    <h2>지금 바로 상담받아보세요</h2>
+    <p>티에스컴즈 주력 상품 · 최적의 구성을 안내해드립니다</p>
+    <a href="https://forms.gle/KfmFotoWFW8qwcP8A" target="_blank">🔥 상담 신청하기</a>
+  </div>
+
+</div>
+</body>
+</html>

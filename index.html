@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="description" content="티에스컴즈 - SK브로드밴드 공식 유통망"/>
+<title>티에스컴즈 | SK브로드밴드 공식 유통망</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=SF+Pro+Display:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --red:#e8001d; --red-d:#c0001a; --red-p:rgba(232,0,29,0.08);
+  --bg:#ffffff; --bg2:#f5f5f7; --bg3:#fbfbfd;
+  --txt:#1d1d1f; --txt2:#6e6e73; --txt3:#86868b;
+  --line:rgba(0,0,0,0.08); --line2:rgba(0,0,0,0.12);
+  --font:'Noto Sans KR',system-ui,-apple-system,sans-serif;
+  --r:18px; --r2:24px;
+  --shadow:0 4px 24px rgba(0,0,0,0.06);
+  --shadow2:0 12px 48px rgba(0,0,0,0.10);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);color:var(--txt);background:var(--bg);overflow-x:hidden}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:999;
+  height:52px;
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;
+  transition:background .3s;
+}
+.nav-logo{display:flex;align-items:center;gap:0;text-decoration:none;position:relative}
+
+/* SKB 로고 영역 */
+.nav-skb{
+  display:flex;align-items:center;gap:6px;
+  padding-right:12px;
+  border-right:1px solid rgba(0,0,0,0.12);
+  margin-right:12px;
+}
+/* SVG로 그린 SK broadband 로고 */
+.nav-skb-svg{height:28px;width:auto;display:block}
+
+/* BP 배지 */
+.nav-bp{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#e8001d,#c0001a);
+  color:#fff;
+  border-radius:6px;
+  padding:3px 7px;
+  line-height:1;
+  margin-right:10px;
+}
+.nav-bp-top{font-size:7px;font-weight:700;letter-spacing:1.5px;opacity:.85;text-transform:uppercase}
+.nav-bp-main{font-size:11px;font-weight:900;letter-spacing:.5px}
+
+/* 구분 점 */
+.nav-logo-dot{
+  width:3px;height:3px;background:rgba(0,0,0,0.2);border-radius:50%;margin-right:10px;
+}
+
+/* 티에스컴즈 워드마크 */
+.nav-ts{display:flex;flex-direction:column;line-height:1}
+.nav-ts-main{font-size:15px;font-weight:800;color:var(--txt);letter-spacing:-0.3px}
+.nav-ts-main em{color:var(--red);font-style:normal}
+.nav-ts-sub{font-size:9px;font-weight:600;color:var(--txt3);letter-spacing:1.5px;text-transform:uppercase;margin-top:1px}
+
+.logo-icon{display:none} /* 기존 로고 숨김 */
+.logo-text{display:none} /* 기존 텍스트 숨김 */
+
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none}
+.nav-links a{text-decoration:none;font-size:13px;font-weight:500;color:var(--txt2);transition:color .2s}
+.nav-links a:hover{color:var(--txt)}
+.nav-cta{
+  background:var(--red)!important;color:#fff!important;
+  padding:8px 18px;border-radius:980px;font-size:13px;font-weight:600!important;
+  transition:opacity .2s!important;
+}
+.nav-cta:hover{opacity:.85!important}
+.nav-ham{display:none;flex-direction:column;gap:4px;cursor:pointer;padding:4px}
+.nav-ham span{width:20px;height:1.5px;background:var(--txt);border-radius:2px;display:block}
+
+/* ── HERO ── */
+#hero{
+  margin-top:52px;
+  min-height:calc(100vh - 52px);
+  background:#000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:80px 24px 100px;
+  position:relative;overflow:hidden;
+}
+.hero-noise{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%, rgba(232,0,29,0.18) 0%, transparent 60%),
+             radial-gradient(ellipse 60% 40% at 80% 80%, rgba(100,0,20,0.12) 0%, transparent 60%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,0.03) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,0.03) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:7px;
+  background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);
+  border-radius:980px;padding:7px 18px;margin-bottom:32px;
+  backdrop-filter:blur(10px);position:relative;z-index:1;
+}
+.hero-badge-dot{width:6px;height:6px;background:#ff453a;border-radius:50%;animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero-badge span{font-size:12px;font-weight:600;color:rgba(255,255,255,0.85);letter-spacing:.3px}
+.hero-eyebrow{font-size:15px;font-weight:500;color:var(--red);letter-spacing:.5px;margin-bottom:16px;position:relative;z-index:1}
+.hero-title{
+  font-size:clamp(42px,7vw,88px);font-weight:700;
+  color:#fff;line-height:1.05;letter-spacing:-2px;
+  margin-bottom:20px;position:relative;z-index:1;
+}
+.hero-title em{
+  font-style:normal;
+  background:linear-gradient(135deg,#ff6b6b,#e8001d);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-size:clamp(17px,2.2vw,22px);font-weight:400;
+  color:rgba(255,255,255,0.6);line-height:1.55;
+  max-width:580px;margin:0 auto 48px;position:relative;z-index:1;
+}
+.hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;margin-bottom:80px}
+.btn-hero-primary{
+  background:var(--red);color:#fff;
+  padding:16px 36px;border-radius:980px;font-size:17px;font-weight:600;
+  text-decoration:none;transition:opacity .2s,transform .2s;
+  box-shadow:0 0 40px rgba(232,0,29,0.4);
+}
+.btn-hero-primary:hover{opacity:.9;transform:scale(1.02)}
+.btn-hero-ghost{
+  background:rgba(255,255,255,0.1);color:#fff;
+  padding:16px 36px;border-radius:980px;font-size:17px;font-weight:600;
+  text-decoration:none;border:1px solid rgba(255,255,255,0.2);
+  transition:background .2s,transform .2s;backdrop-filter:blur(10px);
+}
+.btn-hero-ghost:hover{background:rgba(255,255,255,0.18);transform:scale(1.02)}
+.hero-stats{
+  display:flex;gap:0;position:relative;z-index:1;
+  border:1px solid rgba(255,255,255,0.1);border-radius:20px;
+  overflow:hidden;backdrop-filter:blur(10px);background:rgba(255,255,255,0.06);
+}
+.hero-stat{padding:20px 36px;text-align:center;border-right:1px solid rgba(255,255,255,0.1)}
+.hero-stat:last-child{border-right:none}
+.hero-stat-n{font-size:28px;font-weight:700;color:#fff;letter-spacing:-0.5px}
+.hero-stat-n span{color:var(--red)}
+.hero-stat-l{font-size:11px;color:rgba(255,255,255,0.45);margin-top:4px;font-weight:500}
+
+/* ── SECTION BASE ── */
+section{padding:100px 80px}
+.section-kicker{font-size:12px;font-weight:600;color:var(--red);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.section-h{font-size:clamp(28px,4vw,48px);font-weight:700;color:var(--txt);letter-spacing:-1px;line-height:1.15;margin-bottom:14px}
+.section-p{font-size:17px;color:var(--txt2);line-height:1.65;max-width:520px}
+.section-hd{margin-bottom:60px}
+
+/* ── ABOUT ── */
+#about{background:var(--bg2)}
+.about-wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.about-vis{
+  background:var(--txt);border-radius:var(--r2);overflow:hidden;
+  aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:flex-end;padding:40px;
+  position:relative;
+}
+.about-vis-glow{position:absolute;top:0;right:0;width:300px;height:300px;background:radial-gradient(circle,rgba(232,0,29,0.3),transparent 70%)}
+.about-chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;position:relative;z-index:1}
+.chip{
+  background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.18);
+  color:rgba(255,255,255,0.85);font-size:12px;font-weight:600;
+  padding:5px 14px;border-radius:980px;backdrop-filter:blur(10px);
+}
+.about-vis-line{width:32px;height:2px;background:var(--red);border-radius:2px;margin-bottom:14px;position:relative;z-index:1}
+.about-vis h3{font-size:32px;font-weight:700;color:#fff;line-height:1.15;letter-spacing:-0.5px;position:relative;z-index:1}
+.about-vis h3 span{color:var(--red)}
+.about-vis p{font-size:13px;color:rgba(255,255,255,0.45);margin-top:6px;position:relative;z-index:1}
+
+.about-feats{display:flex;flex-direction:column;gap:12px;margin-top:32px}
+.about-feat{
+  display:flex;align-items:flex-start;gap:16px;
+  padding:20px;background:var(--bg);border-radius:var(--r);
+  border:1px solid var(--line);transition:box-shadow .2s,border-color .2s;
+}
+.about-feat:hover{box-shadow:var(--shadow);border-color:var(--line2)}
+.af-icon{width:38px;height:38px;background:var(--red-p);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.af-t{font-size:14px;font-weight:700;color:var(--txt);margin-bottom:3px}
+.af-p{font-size:13px;color:var(--txt2);line-height:1.5}
+
+/* ── FEATURED (강력 추천) ── */
+#featured{background:#000;position:relative;overflow:hidden}
+
+/* 유튜브 영상 영역 */
+.yt-wrap{
+  position:relative;z-index:1;
+  padding:72px 80px 0;
+  max-width:1100px;margin:0 auto;
+  display:flex;flex-direction:column;align-items:center;
+}
+.yt-label{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);
+  border-radius:980px;padding:6px 16px;margin-bottom:24px;
+}
+.yt-label-dot{width:6px;height:6px;background:#ff453a;border-radius:50%;animation:fpulse 1.8s infinite}
+.yt-label span{font-size:12px;font-weight:600;color:rgba(255,255,255,0.65);letter-spacing:.3px}
+.yt-frame-wrap{
+  width:100%;
+  aspect-ratio:16/9;
+  border-radius:20px;
+  overflow:hidden;
+  box-shadow:0 32px 80px rgba(0,0,0,0.6),0 0 0 1px rgba(255,255,255,0.07);
+  position:relative;
+  background:#111;
+}
+.yt-frame-wrap iframe{
+  width:100%;height:100%;
+  display:block;border:none;
+}
+.yt-caption{
+  font-size:13px;color:rgba(255,255,255,0.3);
+  margin-top:16px;text-align:center;letter-spacing:.2px;
+}
+
+/* 구분선 */
+.yt-divider{
+  width:100%;max-width:1100px;margin:56px auto 0;
+  height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.08),transparent);
+}
+
+@media(max-width:768px){
+  .yt-wrap{padding:48px 20px 0}
+  .yt-frame-wrap{border-radius:14px}
+}
+.featured-glow1{position:absolute;top:-120px;right:-80px;width:600px;height:600px;background:radial-gradient(circle,rgba(150,0,255,0.15),transparent 65%);pointer-events:none}
+.featured-glow2{position:absolute;bottom:-100px;left:-60px;width:500px;height:400px;background:radial-gradient(circle,rgba(232,0,29,0.12),transparent 65%);pointer-events:none}
+.featured-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);background-size:52px 52px;pointer-events:none}
+.featured-inner{position:relative;z-index:1;padding-top:56px}
+.featured-label{display:inline-flex;align-items:center;gap:8px;background:rgba(232,0,29,0.15);border:1px solid rgba(232,0,29,0.35);border-radius:980px;padding:7px 18px;margin-bottom:20px}
+.featured-label-dot{width:7px;height:7px;background:var(--red);border-radius:50%;animation:fpulse 1.8s infinite}
+@keyframes fpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.5)}}
+.featured-label span{font-size:12px;font-weight:700;color:var(--red);letter-spacing:.5px}
+.featured-kicker{font-size:12px;font-weight:600;color:rgba(255,255,255,0.35);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.featured-h{font-size:clamp(28px,4vw,52px);font-weight:800;color:#fff;letter-spacing:-1.5px;line-height:1.1;margin-bottom:14px}
+.featured-h em{font-style:normal;background:linear-gradient(90deg,#ff6b6b,#e8001d,#ff00aa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.featured-p{font-size:17px;color:rgba(255,255,255,0.45);line-height:1.65;max-width:480px;margin-bottom:60px}
+
+.featured-card{
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:28px;overflow:hidden;
+  display:grid;grid-template-columns:1fr 1.1fr;
+  transition:border-color .3s,box-shadow .3s;
+}
+.featured-card:hover{border-color:rgba(232,0,29,0.35);box-shadow:0 24px 80px rgba(232,0,29,0.12)}
+
+.fc-left{padding:52px;display:flex;flex-direction:column;justify-content:space-between}
+.fc-top-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(232,0,29,0.15);border:1px solid rgba(232,0,29,0.3);border-radius:980px;padding:5px 14px;margin-bottom:28px;width:fit-content}
+.fc-top-badge span{font-size:11px;font-weight:700;color:#ff6b7a;letter-spacing:.3px}
+.fc-icon{font-size:48px;margin-bottom:20px}
+.fc-title{font-size:36px;font-weight:800;color:#fff;letter-spacing:-1px;line-height:1.1;margin-bottom:14px}
+.fc-desc{font-size:15px;color:rgba(255,255,255,0.5);line-height:1.7;margin-bottom:32px}
+.fc-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:36px}
+.fc-tag{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.65);font-size:12px;font-weight:600;padding:5px 14px;border-radius:980px}
+.fc-btn{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;padding:15px 30px;border-radius:980px;font-size:15px;font-weight:700;text-decoration:none;box-shadow:0 0 40px rgba(232,0,29,0.4);transition:opacity .2s,transform .2s;width:fit-content}
+.fc-btn:hover{opacity:.88;transform:scale(1.02)}
+
+.fc-right{background:rgba(255,255,255,0.03);border-left:1px solid rgba(255,255,255,0.08);padding:48px 40px;display:flex;flex-direction:column;gap:0}
+.fc-right-t{font-size:11px;font-weight:700;color:rgba(255,255,255,0.3);letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}
+.fc-plan{padding:18px 0;border-bottom:1px solid rgba(255,255,255,0.07);display:flex;justify-content:space-between;align-items:center;transition:background .2s;border-radius:12px;padding-left:12px;padding-right:12px;margin:0 -12px}
+.fc-plan:hover{background:rgba(255,255,255,0.04)}
+.fc-plan:last-of-type{border-bottom:none}
+.fc-plan.hot{background:rgba(232,0,29,0.08);border:1px solid rgba(232,0,29,0.2);border-radius:12px;margin-bottom:2px}
+.fc-plan-info{}
+.fc-plan-name{font-size:14px;font-weight:700;color:rgba(255,255,255,0.85)}
+.fc-plan-desc{font-size:12px;color:rgba(255,255,255,0.35);margin-top:3px}
+.fc-plan-price{text-align:right}
+.fc-plan-num{font-size:22px;font-weight:700;color:#fff;letter-spacing:-0.5px;line-height:1}
+.fc-plan-unit{font-size:11px;color:rgba(255,255,255,0.35);display:block}
+.fc-hot-badge{display:inline-block;background:var(--red);color:#fff;font-size:9px;font-weight:800;padding:2px 8px;border-radius:980px;margin-top:4px;letter-spacing:.3px}
+.fc-right-note{font-size:11px;color:rgba(255,255,255,0.25);line-height:1.7;margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.07)}
+
+/* ── PRODUCTS ── */
+#products{background:#f2f2f7}
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.prod-card{
+  background:#fff;border-radius:20px;overflow:hidden;
+  border:1px solid rgba(0,0,0,0.06);cursor:pointer;
+  transition:transform .3s cubic-bezier(.25,.46,.45,.94),box-shadow .3s;
+  text-decoration:none;display:block;
+  box-shadow:0 2px 12px rgba(0,0,0,0.04);
+}
+.prod-card:hover{transform:translateY(-5px);box-shadow:0 20px 48px rgba(0,0,0,0.10)}
+
+/* 카드 상단 아이콘 영역 */
+.prod-card-img{
+  height:160px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+/* 각 상품별 밝고 세련된 배경 */
+.prod-card-img.c0{background:linear-gradient(140deg,#fff0f0 0%,#ffe4e4 100%)} /* On-Ad: 연한 핑크레드 */
+.prod-card-img.c1{background:linear-gradient(140deg,#f0f4ff 0%,#e0eaff 100%)} /* 인터넷: 연한 블루 */
+.prod-card-img.c2{background:linear-gradient(140deg,#f0f9ff 0%,#ddf0ff 100%)} /* 전용회선: 스카이블루 */
+.prod-card-img.c3{background:linear-gradient(140deg,#f5f0ff 0%,#ede0ff 100%)} /* VoIP: 연한 퍼플 */
+.prod-card-img.c4{background:linear-gradient(140deg,#fff4f0 0%,#ffe8e0 100%)} /* B tv: 피치 */
+.prod-card-img.c5{background:linear-gradient(140deg,#f0fff4 0%,#dcffe8 100%)} /* 보안: 민트그린 */
+.prod-card-img.c6{background:linear-gradient(140deg,#fffbf0 0%,#fff3d0 100%)} /* Cloud: 옐로우 */
+
+/* 아이콘 래퍼 */
+.prod-icon-wrap{
+  width:72px;height:72px;border-radius:20px;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 8px 24px rgba(0,0,0,0.10);
+  position:relative;z-index:1;
+}
+.prod-icon-wrap.i0{background:linear-gradient(135deg,#ff6b6b,#e8001d)}
+.prod-icon-wrap.i1{background:linear-gradient(135deg,#4a90ff,#1464e8)}
+.prod-icon-wrap.i2{background:linear-gradient(135deg,#34aadc,#0079b8)}
+.prod-icon-wrap.i3{background:linear-gradient(135deg,#9b6bff,#6c2ff2)}
+.prod-icon-wrap.i4{background:linear-gradient(135deg,#ff8c42,#e8560e)}
+.prod-icon-wrap.i5{background:linear-gradient(135deg,#30d158,#1aaa42)}
+.prod-icon-wrap.i6{background:linear-gradient(135deg,#ffd60a,#f4a800)}
+.prod-icon-wrap svg{width:34px;height:34px}
+
+/* 배경 데코 도형 */
+.prod-card-deco{position:absolute;border-radius:50%;opacity:.5}
+.prod-card-deco1{width:100px;height:100px;top:-20px;right:-20px}
+.prod-card-deco2{width:60px;height:60px;bottom:-10px;left:20px}
+
+.prod-card-body{padding:22px 22px 20px}
+.prod-cat{font-size:10.5px;font-weight:700;color:var(--txt3);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px}
+.prod-name{font-size:17px;font-weight:700;color:var(--txt);margin-bottom:6px;letter-spacing:-0.3px;line-height:1.2}
+.prod-desc{font-size:13px;color:var(--txt2);line-height:1.55;margin-bottom:14px}
+.prod-from{display:flex;align-items:baseline;gap:4px}
+.prod-from-l{font-size:12px;color:var(--txt3)}
+.prod-from-n{font-size:19px;font-weight:700;color:var(--red);letter-spacing:-0.5px}
+.prod-from-u{font-size:12px;color:var(--txt3)}
+.prod-arrow{
+  display:inline-flex;align-items:center;gap:5px;margin-top:14px;
+  font-size:13px;font-weight:600;color:var(--red);
+}
+
+/* ── NETWORK ── */
+#network{background:var(--bg2)}
+.net-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.net-card{
+  background:var(--bg);border-radius:var(--r2);padding:40px;
+  border:1px solid var(--line);position:relative;overflow:hidden;
+  transition:box-shadow .2s;
+}
+.net-card:hover{box-shadow:var(--shadow2)}
+.net-card-top{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--red),#ff6b6b)}
+.net-icon{width:52px;height:52px;background:var(--red-p);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:20px}
+.net-tag{display:inline-block;font-size:10px;font-weight:600;color:var(--red);background:var(--red-p);padding:3px 10px;border-radius:980px;margin-bottom:12px;letter-spacing:1px;text-transform:uppercase}
+.net-title{font-size:20px;font-weight:700;color:var(--txt);margin-bottom:10px;letter-spacing:-0.3px}
+.net-desc{font-size:14px;color:var(--txt2);line-height:1.65;margin-bottom:24px}
+.net-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.net-list li{font-size:13px;color:var(--txt2);display:flex;align-items:center;gap:10px}
+.net-list li::before{content:'';width:5px;height:5px;background:var(--red);border-radius:50%;flex-shrink:0}
+
+.process-bar{
+  background:var(--red);border-radius:var(--r2);padding:40px 48px;margin-top:16px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px;
+  box-shadow:0 16px 48px rgba(232,0,29,0.25);
+}
+.proc-steps{display:flex;align-items:center;flex-wrap:wrap;gap:0}
+.proc-step{display:flex;align-items:center;gap:10px}
+.proc-n{width:30px;height:30px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff}
+.proc-t{font-size:13px;font-weight:600;color:rgba(255,255,255,0.9)}
+.proc-arr{margin:0 12px;color:rgba(255,255,255,0.35);font-size:16px}
+.proc-btn{background:#fff;color:var(--red);padding:12px 26px;border-radius:980px;font-size:14px;font-weight:700;text-decoration:none;white-space:nowrap;transition:opacity .2s}
+.proc-btn:hover{opacity:.88}
+
+/* ── CONTACT ── */
+#contact{background:var(--bg3)}
+.contact-wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:48px;align-items:start}
+.c-info{display:flex;flex-direction:column;gap:12px}
+.c-card{
+  background:var(--bg);border-radius:var(--r);padding:20px 22px;
+  border:1px solid var(--line);display:flex;align-items:center;gap:16px;
+  transition:box-shadow .2s;
+}
+.c-card:hover{box-shadow:var(--shadow)}
+.c-icon{width:44px;height:44px;background:var(--red-p);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.c-label{font-size:10px;font-weight:600;color:var(--txt3);letter-spacing:.5px;text-transform:uppercase;margin-bottom:3px}
+.c-val{font-size:16px;font-weight:700;color:var(--txt)}
+.c-val.phone{color:var(--red);font-size:21px}
+
+.c-form{background:var(--bg);border-radius:var(--r2);padding:40px;border:1px solid var(--line)}
+.c-form h3{font-size:20px;font-weight:700;color:var(--txt);margin-bottom:28px;letter-spacing:-0.3px}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.fg label{font-size:12px;font-weight:600;color:var(--txt2)}
+.fg input,.fg select,.fg textarea{
+  border:1px solid rgba(0,0,0,0.12);border-radius:10px;
+  padding:12px 14px;font-size:14px;font-family:var(--font);
+  color:var(--txt);background:var(--bg2);
+  outline:none;transition:border-color .2s,background .2s;resize:none;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--red);background:#fff}
+.c-submit{
+  width:100%;background:var(--red);color:#fff;border:none;
+  border-radius:980px;padding:15px;font-size:16px;font-weight:600;
+  font-family:var(--font);cursor:pointer;
+  transition:opacity .2s;box-shadow:0 8px 24px rgba(232,0,29,0.3);
+}
+.c-submit:hover{opacity:.88}
+.c-form-alt{
+  text-align:center;margin-top:16px;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+.c-form-alt p{font-size:13px;color:var(--txt3)}
+
+/* ── FOOTER ── */
+footer{background:#1d1d1f;padding:48px 80px}
+.foot-inner{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:32px}
+.foot-logo{display:flex;align-items:center;gap:8px;margin-bottom:14px}
+.foot-logo .logo-icon{width:26px;height:26px;border-radius:7px}
+.foot-logo-text{font-size:15px;font-weight:700;color:#fff}
+.foot-logo-text em{color:var(--red);font-style:normal}
+.foot-info{font-size:13px;color:rgba(255,255,255,0.4);line-height:1.9}
+.foot-info strong{color:rgba(255,255,255,0.65)}
+.foot-skb{display:inline-flex;align-items:center;gap:6px;background:rgba(232,0,29,0.12);border:1px solid rgba(232,0,29,0.2);border-radius:6px;padding:4px 12px;font-size:11px;color:rgba(255,255,255,0.45);margin-top:8px}
+.foot-links{display:flex;flex-direction:column;gap:10px}
+.foot-links a{font-size:13px;color:rgba(255,255,255,0.38);text-decoration:none;transition:color .2s}
+.foot-links a:hover{color:rgba(255,255,255,0.75)}
+.foot-bottom{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.07);font-size:12px;color:rgba(255,255,255,0.28);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+
+/* ── ANIM ── */
+.fade{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.fade.in{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){section{padding:80px 40px}}
+@media(max-width:768px){
+  section{padding:60px 20px}
+  nav{padding:0 20px}
+  .nav-links{display:none}
+  .nav-ham{display:flex}
+  #hero{padding:60px 20px 80px}
+  .hero-stats{flex-direction:column;width:100%}
+  .hero-stat{border-right:none;border-bottom:1px solid rgba(255,255,255,0.1);padding:16px 24px}
+  .hero-stat:last-child{border-bottom:none}
+  .about-wrap,.net-grid,.contact-wrap{grid-template-columns:1fr}
+  .prod-grid{grid-template-columns:1fr}
+  .fg-row{grid-template-columns:1fr}
+  .process-bar{flex-direction:column;padding:28px 24px}
+  footer{padding:40px 20px}
+  .foot-inner{flex-direction:column}
+  /* 모바일 로고 축소 */
+  .nav-skb-svg{height:22px}
+  .nav-bp{padding:2px 5px}
+  .nav-bp-top{font-size:6px}
+  .nav-bp-main{font-size:9px}
+  .nav-ts-main{font-size:13px}
+  .nav-ts-sub{font-size:7.5px}
+  .nav-logo-dot{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+
+    <!-- SK broadband 로고 (SVG 직접 렌더링) -->
+    <div class="nav-skb">
+      <svg class="nav-skb-svg" viewBox="0 0 96 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- 삼각형 심볼: 오렌지+레드 두 삼각형 -->
+        <polygon points="2,2 16,2 2,16" fill="#F05A28"/>
+        <polygon points="16,2 16,16 2,16" fill="#E8001D"/>
+        <!-- SK 텍스트 -->
+        <text x="20" y="12" font-family="'Arial Black',Arial,sans-serif" font-size="10" font-weight="900" fill="#E8001D">SK</text>
+        <!-- broadband 텍스트 -->
+        <text x="20" y="25" font-family="Arial,sans-serif" font-size="8" font-weight="400" fill="#555" letter-spacing="0.2">broadband</text>
+      </svg>
+    </div>
+
+    <!-- BP 배지 -->
+    <div class="nav-bp">
+      <span class="nav-bp-top">Business</span>
+      <span class="nav-bp-main">Partner</span>
+    </div>
+
+    <!-- 구분점 -->
+    <div class="nav-logo-dot"></div>
+
+    <!-- 티에스컴즈 -->
+    <div class="nav-ts">
+      <span class="nav-ts-main">티에스컴즈</span>
+      <span class="nav-ts-sub">TS Comms</span>
+    </div>
+
+  </a>
+  <ul class="nav-links">
+    <li><a href="#featured" style="color:var(--red);font-weight:700">⭐ 추천 상품</a></li>
+    <li><a href="#about">회사소개</a></li>
+    <li><a href="#products">SK브로드밴드 상품</a></li>
+    <li><a href="#network">네트워크 서비스</a></li>
+    <li><a href="#contact" class="nav-cta">문의하기</a></li>
+  </ul>
+  <div class="nav-ham" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-badge"><div class="hero-badge-dot"></div><span>SK브로드밴드 공식 유통망</span></div>
+  <p class="hero-eyebrow">TS Comms · 티에스컴즈</p>
+  <h1 class="hero-title">기업 네트워크,<br/><em>다르게 연결하다</em></h1>
+  <p class="hero-sub">SK브로드밴드 기업 상품부터 유무선 네트워크 구축·유지보수까지<br/>하나의 파트너가 끝까지 책임집니다.</p>
+  <div class="hero-btns">
+    <a href="https://forms.gle/KfmFotoWFW8qwcP8A" target="_blank" class="btn-hero-primary">상담 신청하기</a>
+    <a href="#products" class="btn-hero-ghost">상품 살펴보기</a>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat"><div class="hero-stat-n">SKB<span>.</span></div><div class="hero-stat-l">공식 유통망</div></div>
+    <div class="hero-stat"><div class="hero-stat-n">24<span>/7</span></div><div class="hero-stat-l">장애 대응</div></div>
+    <div class="hero-stat"><div class="hero-stat-n">1<span>Stop</span></div><div class="hero-stat-l">원스톱 서비스</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-wrap">
+    <div class="about-vis fade">
+      <div class="about-vis-glow"></div>
+      <div class="about-chips">
+        <span class="chip">기업 통신</span>
+        <span class="chip">네트워크 구축</span>
+        <span class="chip">유지보수</span>
+      </div>
+      <div class="about-vis-line"></div>
+      <h3>TRUSTED<br/><span>PARTNER</span></h3>
+      <p>인천 송도 기반 기업 네트워크 전문기업</p>
+    </div>
+    <div class="fade">
+      <p class="section-kicker">About Us</p>
+      <h2 class="section-h">티에스컴즈를<br/>소개합니다</h2>
+      <p class="section-p">SK브로드밴드 기업 상품 공식 유통망으로, 인천·수도권을 중심으로 중소기업, 프랜차이즈, 공공기관 등 다양한 고객사에 최적의 통신 솔루션을 제공합니다.</p>
+      <div class="about-feats">
+        <div class="about-feat"><div class="af-icon">🔴</div><div><div class="af-t">SK브로드밴드 공식 유통망</div><div class="af-p">정식 파트너십으로 최신 기업 상품을 정확하게 안내해드립니다.</div></div></div>
+        <div class="about-feat"><div class="af-icon">🛠️</div><div><div class="af-t">네트워크 셋업 & 유지보수 전문</div><div class="af-p">유무선 구축, 장애 처리, 정기 유지보수를 직접 수행합니다.</div></div></div>
+        <div class="about-feat"><div class="af-icon">📍</div><div><div class="af-t">인천·수도권 신속 대응</div><div class="af-p">인천 송도 기반으로 빠른 현장 출동 및 밀착 서비스를 제공합니다.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED : 강력 추천 상품 -->
+<section id="featured">
+  <div class="featured-glow1"></div>
+  <div class="featured-glow2"></div>
+  <div class="featured-grid-bg"></div>
+
+  <!-- 홍보 영상 -->
+  <div class="yt-wrap fade">
+    <div class="yt-label">
+      <div class="yt-label-dot"></div>
+      <span>공식 홍보 영상</span>
+    </div>
+    <div class="yt-frame-wrap">
+      <iframe
+        src="https://www.youtube.com/embed/OBNz5pVzOhE?autoplay=1&mute=1&loop=1&playlist=OBNz5pVzOhE&controls=1&rel=0&modestbranding=1&playsinline=1"
+        title="On-Air/On-Ad 홍보 영상"
+        frameborder="0"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <p class="yt-caption">SK브로드밴드 B tv On-Air/On-Ad — 사업장 맞춤형 미디어 솔루션</p>
+  </div>
+  <div class="yt-divider"></div>
+
+  <div class="featured-inner">
+    <div class="featured-label fade"><div class="featured-label-dot"></div><span>⭐ 강력 추천 상품</span></div>
+    <p class="featured-kicker fade">Featured Product</p>
+    <h2 class="featured-h fade">지금 가장 주목받는<br/><em>On-Air / On-Ad</em></h2>
+    <p class="featured-p fade">사업장의 TV 화면을 마케팅 플랫폼으로 전환하세요.<br/>초기 투자비 없이 B tv 하나로 디지털 광고·사내방송까지.</p>
+
+    <a href="product-onad.html" class="featured-card fade" style="text-decoration:none">
+      <div class="fc-left">
+        <div>
+          <div class="fc-top-badge"><div class="featured-label-dot"></div><span>티에스컴즈 주력 상품</span></div>
+          <div class="fc-icon">📡</div>
+          <h3 class="fc-title">B tv<br/>On-Air / On-Ad</h3>
+          <p class="fc-desc">사업장에 맞춤형 미디어 환경을 B tv로 쉽게 구현합니다. 홍보·메뉴보드·안내·사내방송을 하나의 솔루션으로.</p>
+          <div class="fc-tags">
+            <span class="fc-tag">초기투자비 Zero</span>
+            <span class="fc-tag">원격 콘텐츠 관리</span>
+            <span class="fc-tag">외부 API 연동</span>
+            <span class="fc-tag">다매장 일괄 관리</span>
+          </div>
+        </div>
+        <div class="fc-btn">상세 정보 보기 →</div>
+      </div>
+      <div class="fc-right">
+        <div class="fc-right-t">요금 안내 (부가세 포함)</div>
+        <div class="fc-plan">
+          <div class="fc-plan-info">
+            <div class="fc-plan-name">On-Ad</div>
+            <div class="fc-plan-desc">TV 게시판 · 광고/이미지 표시</div>
+          </div>
+          <div class="fc-plan-price">
+            <div class="fc-plan-num">9,900<span class="fc-plan-unit">원/월</span></div>
+          </div>
+        </div>
+        <div class="fc-plan hot">
+          <div class="fc-plan-info">
+            <div class="fc-plan-name">On-Air</div>
+            <div class="fc-plan-desc">TV 게시판 + 외부 시스템 연동</div>
+            <div class="fc-hot-badge">인기</div>
+          </div>
+          <div class="fc-plan-price">
+            <div class="fc-plan-num">19,800<span class="fc-plan-unit">원/월</span></div>
+          </div>
+        </div>
+        <div class="fc-plan">
+          <div class="fc-plan-info">
+            <div class="fc-plan-name">On-Air 프리미엄</div>
+            <div class="fc-plan-desc">외부연동 + 사내 Live 방송</div>
+          </div>
+          <div class="fc-plan-price">
+            <div class="fc-plan-num">29,700<span class="fc-plan-unit">원/월</span></div>
+          </div>
+        </div>
+        <div class="fc-right-note">
+          ※ 기업 B tv 기본 요금 (9,900~16,500원) 별도<br/>
+          ※ 셋톱박스 임대 가능 · 별도 장비 구매 불필요<br/>
+          ※ 프랜차이즈·다지점 대량 가입 시 추가 할인
+        </div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-hd fade">
+    <p class="section-kicker">SK Broadband Enterprise</p>
+    <h2 class="section-h">기업 상품 안내</h2>
+    <p class="section-p">상품을 클릭하시면 속도·요금·서비스 상세 정보를 확인하실 수 있습니다.</p>
+  </div>
+  <div class="prod-grid">
+
+    <!-- On-Air/On-Ad : 강력 추천 -->
+    <a href="product-onad.html" class="prod-card fade" style="border:1.5px solid rgba(232,0,29,0.18);position:relative">
+      <div style="position:absolute;top:13px;right:13px;background:var(--red);color:#fff;font-size:10px;font-weight:800;padding:4px 11px;border-radius:980px;z-index:2;letter-spacing:.3px;box-shadow:0 4px 12px rgba(232,0,29,0.35)">⭐ 강력 추천</div>
+      <div class="prod-card-img c0">
+        <div class="prod-card-deco prod-card-deco1" style="background:rgba(232,0,29,0.12)"></div>
+        <div class="prod-card-deco prod-card-deco2" style="background:rgba(232,0,29,0.08)"></div>
+        <div class="prod-icon-wrap i0">
+          <svg viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="7" stroke="white" stroke-width="2.2"/><path d="M17 4C17 4 11 9 11 17s6 13 6 13" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M17 4C17 4 23 9 23 17s-6 13-6 13" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M4 17h26" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M5.5 11h23M5.5 23h23" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity=".6"/></svg>
+        </div>
+      </div>
+      <div class="prod-card-body">
+        <div class="prod-cat">미디어 · 디지털 사이니지</div>
+        <div class="prod-name">On-Air / On-Ad</div>
+        <div class="prod-desc">B tv로 사업장 TV를 광고·안내·사내방송 플랫폼으로. 초기투자 Zero.</div>
+        <div class="prod-from"><span class="prod-from-l">월</span><span class="prod-from-n">9,900원</span><span class="prod-from-u">~(부가세포함)</span></div>
+        <div class="prod-arrow">자세히 보기 →</div>
+      </div>
+    </a>
+
+    <!-- 기업 초고속인터넷 -->
+    <a href="product-internet.html" class="prod-card fade">
+      <div class="prod-card-img c1">
+        <div class="prod-card-deco prod-card-deco1" style="background:rgba(74,144,255,0.15)"></div>
+        <div class="prod-card-deco prod-card-deco2" style="background:rgba(74,144,255,0.10)"></div>
+        <div class="prod-icon-wrap i1">
+          <svg viewBox="0 0 34 34" fill="none"><circle cx="17" cy="17" r="11" stroke="white" stroke-width="2.2"/><path d="M17 6C17 6 12 11 12 17s5 11 5 11" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M17 6c0 0 5 5 5 11s-5 11-5 11" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M6 17h22" stroke="white" stroke-width="2" stroke-linecap="round"/><path d="M7.5 12h19M7.5 22h19" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity=".65"/></svg>
+        </div>
+      </div>
+      <div class="prod-card-body">
+        <div class="prod-cat">유선 통신</div>
+        <div class="prod-name">기업 초고속인터넷</div>
+        <div class="prod-desc">안정적인 기업 전용 인터넷. 최대 2.5Gbps 속도 제공.</div>
+        <div class="prod-from"><span class="prod-from-l">월</span><span class="prod-from-n">30,800원</span><span class="prod-from-u">~(부가세포함)</span></div>
+        <div class="prod-arrow">자세히 보기 →</div>
+      </div>
+    </a>
+
+    <!-- 전용회선 -->
+    <a href="product-leased.html" class="prod-card fade">
+      <div class="prod-card-img c2">
+        <div class="prod-card-deco prod-card-deco1" style="background:rgba(52,170,220,0.15)"></div>
+        <div class="prod-card-deco prod-card-deco2" style="background:rgba(52,170,220,0.10)"></div>
+        <div class="prod-icon-wrap i2">
+          <svg viewBox="0 0 34 34" fill="none"><rect x="4" y="13" width="8" height="8" rx="3" stroke="white" stroke-width="2.2"/><rect x="22" y="13" width="8" height="8" rx="3" stroke="white" stroke-width="2.2"/><path d="M12 17h10" stroke="white" stroke-width="2.2" stroke-linecap="round"/><path d="M17 8v4M17 22v4" stroke="white" stroke-width="2" stroke-linecap="round" opacity=".7"/><circle cx="17" cy="17" r="2" fill="white"/></svg>
+        </div>
+      </div>
+      <div class="prod-card-body">
+        <div class="prod-cat">유선 통신</div>
+        <div class="prod-name">전용회선</div>
+        <div class="prod-desc">본사·지점 간 대칭형 전용 네트워크. 완전 폐쇄망 구성.</div>
+        <div class="prod-from"><span class="prod-from-l">맞춤</span><span class="prod-from-n">견적 상담</span></div>
+        <div class="prod-arrow">자세히 보기 →</div>
+      </div>
+    </a>
+
+    <!-- 기업 인터넷전화 -->
+    <a href="product-voip.html" class="prod-card fade">
+      <div class="prod-card-img c3">
+        <div class="prod-card-deco prod-card-deco1" style="background:rgba(155,107,255,0.15)"></div>
+        <div class="prod-card-deco prod-card-deco2" style="background:rgba(155,107,255,0.10)"></div>
+        <div class="prod-icon-wrap i3">
+          <svg viewBox="0 0 34 34" fill="none"><path d="M8 8h4l2 5-2.5 1.5a14 14 0 006 6L19 18l5 2v4c0 1.1-.9 2-2 2A18 18 0 016 10c0-1.1.9-2 2-2z" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="prod-card-body">
+        <div class="prod-cat">음성 통신</div>
+        <div class="prod-name">기업 인터넷전화(VoIP)</div>
+        <div class="prod-desc">기존 전화보다 저렴한 기업용 VoIP. 내선·ARS 구성 가능.</div>
+        <div class="prod-from"><span class="prod-from-l">월</span><span class="prod-from-n">4,400원</span><span class="prod-from-u">~(회선당)</span></div>
+        <div class="prod-arrow">자세히 보기 →</div>
+      </div>
+    </a>
+
+    <!-- 기업 B tv -->
+    <a href="product-btv.html" class="prod-card fade">
+      <div class="prod-card-img c4">
+        <div class="prod-card-deco prod-card-deco1" style="background:rgba(255,140,66,0.15)"></div>
+        <div class="prod-card-deco prod-card-deco2" style="background:rgba(255,140,66,0.10)"></div>
+        <div class="prod-icon-wrap i4">
+          <svg viewBox="0 0 34 34" fill="none"><rect x="5" y="11" width="24" height="16" rx="3" stroke="white" stroke-width="2.2"/><path d="M12 11L17 6l5 5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 19l2 2 5-5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="prod-card-body">
+        <div class="prod-cat">미디어</div>
+        <div class="prod-name">기업 B tv (IPTV)</div>
+        <div class="prod-desc">매장·대기실·사무실용 기업 IPTV. HD/UHD 방송 제공.</div>
+        <div class="prod-from"><span class="prod-from-l">월</span><span class="prod-from-n">11,000원</span><span class="prod-from-u">~</span></div>
+        <div class="prod-arrow">자세히 보기 →</div>
+      </div>
+    </a>
+
+    <!-- 기업 보안 솔루션 -->
+    <a href="product-security.html" class="prod-card fade">
+      <div class="prod-card-img c5">
+        <div class="prod-card-deco prod-card-deco1" style="background:rgba(48,209,88,0.15)"></div>
+        <div class="prod-card-deco prod-card-deco2" style="background:rgba(48,209,88,0.10)"></div>
+        <div class="prod-icon-wrap i5">
+          <svg viewBox="0 0 34 34" fill="none"><path d="M17 4L7 8v8c0 5.5 4.3 10.7 10 12 5.7-1.3 10-6.5 10-12V8L17 4z" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 17l3 3 5-5" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="prod-card-body">
+        <div class="prod-cat">정보보안</div>
+        <div class="prod-name">기업 보안 솔루션</div>
+        <div class="prod-desc">UTM 방화벽·DDoS 방어·보안 컨설팅 통합 제공.</div>
+        <div class="prod-from"><span class="prod-from-l">맞춤</span><span class="prod-from-n">견적 상담</span></div>
+        <div class="prod-arrow">자세히 보기 →</div>
+      </div>
+    </a>
+
+    <!-- Cloud PC / 웹팩스 -->
+    <a href="product-cloud.html" class="prod-card fade">
+      <div class="prod-card-img c6">
+        <div class="prod-card-deco prod-card-deco1" style="background:rgba(255,214,10,0.2)"></div>
+        <div class="prod-card-deco prod-card-deco2" style="background:rgba(255,214,10,0.12)"></div>
+        <div class="prod-icon-wrap i6">
+          <svg viewBox="0 0 34 34" fill="none"><path d="M24 20a5 5 0 00-1-9.9A7 7 0 106 20" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 22v6M14 26l3 3 3-3" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="prod-card-body">
+        <div class="prod-cat">솔루션</div>
+        <div class="prod-name">Cloud PC / 웹팩스</div>
+        <div class="prod-desc">가상 데스크톱·웹팩스·대표번호·통화녹취 통합 솔루션.</div>
+        <div class="prod-from"><span class="prod-from-l">월</span><span class="prod-from-n">5,500원</span><span class="prod-from-u">~</span></div>
+        <div class="prod-arrow">자세히 보기 →</div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- NETWORK -->
+<section id="network">
+  <div class="section-hd fade">
+    <p class="section-kicker">Network Service</p>
+    <h2 class="section-h">네트워크 셋업 &<br/>유지보수 서비스</h2>
+    <p class="section-p">상품 공급을 넘어 네트워크 인프라 전 과정을 직접 책임집니다.</p>
+  </div>
+  <div class="net-grid">
+    <div class="net-card fade">
+      <div class="net-card-top"></div>
+      <div class="net-icon">🔧</div>
+      <span class="net-tag">Setup</span>
+      <h3 class="net-title">유무선 네트워크 셋업</h3>
+      <p class="net-desc">사무실·매장·공장 등 업종별 환경에 최적화된 네트워크를 설계하고 구축합니다.</p>
+      <ul class="net-list">
+        <li>현장 실측 및 네트워크 설계</li>
+        <li>유선 LAN 배선 공사 및 구성</li>
+        <li>Wi-Fi 무선망 구축 (AP 설치)</li>
+        <li>라우터·스위치·방화벽 구성</li>
+        <li>VPN 및 보안 네트워크 구성</li>
+        <li>개통 후 테스트 및 인수인계</li>
+      </ul>
+    </div>
+    <div class="net-card fade">
+      <div class="net-card-top"></div>
+      <div class="net-icon">⚡</div>
+      <span class="net-tag">Maintenance</span>
+      <h3 class="net-title">장애처리 & 유지보수</h3>
+      <p class="net-desc">네트워크 장애 발생 시 신속한 원인 분석과 현장 대응으로 업무 중단을 최소화합니다.</p>
+      <ul class="net-list">
+        <li>장애 원인 원격 진단 및 분석</li>
+        <li>긴급 현장 출동 장애 처리</li>
+        <li>정기 네트워크 점검 서비스</li>
+        <li>장비 펌웨어·설정 업데이트</li>
+        <li>회선 품질 모니터링</li>
+        <li>장비 노후화 교체 컨설팅</li>
+      </ul>
+    </div>
+  </div>
+  <div class="process-bar fade">
+    <div class="proc-steps">
+      <div class="proc-step"><div class="proc-n">1</div><span class="proc-t">현장 상담</span></div><span class="proc-arr">›</span>
+      <div class="proc-step"><div class="proc-n">2</div><span class="proc-t">네트워크 설계</span></div><span class="proc-arr">›</span>
+      <div class="proc-step"><div class="proc-n">3</div><span class="proc-t">구축·개통</span></div><span class="proc-arr">›</span>
+      <div class="proc-step"><div class="proc-n">4</div><span class="proc-t">테스트·인수</span></div><span class="proc-arr">›</span>
+      <div class="proc-step"><div class="proc-n">5</div><span class="proc-t">지속 유지보수</span></div>
+    </div>
+    <a href="https://forms.gle/KfmFotoWFW8qwcP8A" target="_blank" class="proc-btn">지금 문의하기</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-hd fade">
+    <p class="section-kicker">Contact Us</p>
+    <h2 class="section-h">문의 & 상담 신청</h2>
+    <p class="section-p">궁금한 점이 있으시면 언제든지 연락해 주세요.</p>
+  </div>
+  <div class="contact-wrap">
+    <div class="c-info fade">
+      <div class="c-card"><div class="c-icon">📞</div><div><div class="c-label">대표 전화</div><div class="c-val phone">1599-7867</div></div></div>
+      <div class="c-card"><div class="c-icon">📍</div><div><div class="c-label">주소</div><div class="c-val" style="font-size:14px;line-height:1.5">인천광역시 연수구<br/>송도미래로 30</div></div></div>
+      <div class="c-card"><div class="c-icon">🕐</div><div><div class="c-label">상담 시간</div><div class="c-val" style="font-size:14px">평일 09:00 – 18:00</div></div></div>
+      <div class="c-card"><div class="c-icon">🛡️</div><div><div class="c-label">파트너십</div><div class="c-val" style="font-size:13px">SK브로드밴드 공식 유통망</div></div></div>
+    </div>
+    <div class="c-form fade">
+      <h3>📋 온라인 상담 신청</h3>
+      <p style="font-size:14px;color:var(--txt2);line-height:1.7;margin-bottom:28px">아래 버튼을 클릭하면 구글 폼으로 이동합니다.<br/>담당자가 확인 후 빠르게 연락드리겠습니다.</p>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:28px">
+        <div style="display:flex;align-items:center;gap:14px;padding:16px 18px;background:var(--bg2);border-radius:var(--r);border:1px solid var(--line)">
+          <div style="width:34px;height:34px;background:var(--red-p);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">✏️</div>
+          <div><div style="font-size:11px;font-weight:700;color:var(--txt3);margin-bottom:2px">STEP 1</div><div style="font-size:13px;font-weight:600;color:var(--txt)">버튼 클릭 → 구글 폼 이동</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;padding:16px 18px;background:var(--bg2);border-radius:var(--r);border:1px solid var(--line)">
+          <div style="width:34px;height:34px;background:var(--red-p);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">📝</div>
+          <div><div style="font-size:11px;font-weight:700;color:var(--txt3);margin-bottom:2px">STEP 2</div><div style="font-size:13px;font-weight:600;color:var(--txt)">회사명·담당자·연락처·문의 내용 입력</div></div>
+        </div>
+        <div style="display:flex;align-items:center;gap:14px;padding:16px 18px;background:var(--bg2);border-radius:var(--r);border:1px solid var(--line)">
+          <div style="width:34px;height:34px;background:var(--red-p);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0">📞</div>
+          <div><div style="font-size:11px;font-weight:700;color:var(--txt3);margin-bottom:2px">STEP 3</div><div style="font-size:13px;font-weight:600;color:var(--txt)">담당자 확인 후 빠르게 연락드립니다</div></div>
+        </div>
+      </div>
+      <a href="https://forms.gle/KfmFotoWFW8qwcP8A" target="_blank" style="display:block;text-align:center;background:var(--red);color:#fff;padding:16px;border-radius:980px;font-size:16px;font-weight:600;text-decoration:none;box-shadow:0 8px 24px rgba(232,0,29,0.3);transition:opacity .2s" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">📋 상담 신청 폼 바로가기</a>
+      <p style="text-align:center;font-size:12px;color:var(--txt3);margin-top:12px">새 창에서 구글 폼이 열립니다</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-inner">
+    <div>
+      <div class="foot-logo">
+        <!-- SKB 로고 (다크 배경용) -->
+        <svg viewBox="0 0 96 32" fill="none" style="height:26px;width:auto;display:block;margin-right:10px;padding-right:10px;border-right:1px solid rgba(255,255,255,0.12)">
+          <polygon points="2,2 16,2 2,16" fill="#F05A28"/>
+          <polygon points="16,2 16,16 2,16" fill="#E8001D"/>
+          <text x="20" y="12" font-family="'Arial Black',Arial,sans-serif" font-size="10" font-weight="900" fill="#ff6b6b">SK</text>
+          <text x="20" y="25" font-family="Arial,sans-serif" font-size="8" font-weight="400" fill="rgba(255,255,255,0.45)" letter-spacing="0.2">broadband</text>
+        </svg>
+        <!-- BP 배지 -->
+        <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,#e8001d,#c0001a);color:#fff;border-radius:5px;padding:3px 7px;line-height:1;margin-right:10px">
+          <span style="font-size:6.5px;font-weight:700;letter-spacing:1.5px;opacity:.8;text-transform:uppercase">Business</span>
+          <span style="font-size:10px;font-weight:900;letter-spacing:.5px">Partner</span>
+        </div>
+        <!-- 구분점 -->
+        <div style="width:3px;height:3px;background:rgba(255,255,255,0.2);border-radius:50%;margin-right:10px"></div>
+        <!-- 티에스컴즈 -->
+        <div style="display:flex;flex-direction:column;line-height:1">
+          <span class="foot-logo-text">티에스컴즈</span>
+          <span style="font-size:9px;font-weight:600;color:rgba(255,255,255,0.3);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px">TS Comms</span>
+        </div>
+      </div>
+      <div class="foot-info">
+        <p>인천광역시 연수구 송도미래로 30</p>
+        <p>대표 전화: <strong>1599-7867</strong></p>
+        <p><span class="foot-skb">🔴 SK브로드밴드 공식 유통망</span></p>
+      </div>
+    </div>
+    <div class="foot-links">
+      <a href="#about">회사소개</a>
+      <a href="#products">SK브로드밴드 기업 상품</a>
+      <a href="#network">네트워크 서비스</a>
+      <a href="https://forms.gle/KfmFotoWFW8qwcP8A" target="_blank">문의하기</a>
+    </div>
+  </div>
+  <div class="foot-bottom"><span>© 2025 티에스컴즈. All rights reserved.</span><span>SK브로드밴드 기업 공식 유통망</span></div>
+</footer>
+
+<script>
+window.addEventListener('scroll',()=>document.getElementById('nav').style.background=window.scrollY>10?'rgba(255,255,255,0.95)':'rgba(255,255,255,0.85)');
+const obs=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*80);obs.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.fade').forEach(el=>obs.observe(el));
+function toggleNav(){const l=document.querySelector('.nav-links');l.style.cssText=l.style.display==='flex'?'':'display:flex;flex-direction:column;position:absolute;top:52px;left:0;right:0;background:rgba(255,255,255,0.97);backdrop-filter:blur(20px);padding:20px 24px;gap:16px;border-bottom:1px solid rgba(0,0,0,0.08);z-index:998'}
+</script>
+</body>
+</html>

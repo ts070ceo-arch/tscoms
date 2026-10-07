@@ -8,6 +8,7 @@ JSON 하나로 출력한다. 표준 라이브러리만 사용한다.
 """
 import json
 import sys
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -41,10 +42,14 @@ def get(url, headers=None):
 
 
 def safe(fn, *args):
-    try:
-        return fn(*args)
-    except Exception as e:  # 한 항목이 실패해도 나머지는 계속 수집
-        return {"error": f"{type(e).__name__}: {e}"}
+    # 일시적인 연결 끊김에 대비해 3번까지 시도하고, 그래도 실패하면 오류만 기록
+    for attempt in range(3):
+        try:
+            return fn(*args)
+        except Exception as e:  # 한 항목이 실패해도 나머지는 계속 수집
+            err = e
+            time.sleep(1 + attempt)
+    return {"error": f"{type(err).__name__}: {err}"}
 
 
 def naver_index(code):
